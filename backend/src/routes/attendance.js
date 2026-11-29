@@ -36,6 +36,7 @@ router.get('/reader-devices', async (req, res) => {
 router.get('/recent-taps', async (req, res) => {
   const taps = await prisma.tapLog.findMany({
     take: 1,
+    where: { result: { not: 'duplicate' } },
     orderBy: [{ tappedAt: 'desc' }, { id: 'desc' }],
     include: {
       student: { select: { firstName: true, lastName: true, classroom: { select: { name: true } } } },

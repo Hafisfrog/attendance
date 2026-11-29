@@ -45,6 +45,10 @@ export default function Dashboard() {
     setReaderMessage('กำลังอ่านบัตร...');
     try {
       const result = await api.post('/api/attendance/reader-scan', { cardUid, deviceId: Number(readerDeviceId) });
+      if (result.result === 'duplicate') {
+        setReaderMessage('');
+        return;
+      }
       setReaderMessage(result.message || 'รับข้อมูลบัตรแล้ว');
       const device = readerDevices.find((item) => String(item.id) === String(readerDeviceId));
       setFeed((items) => [
@@ -216,6 +220,7 @@ export default function Dashboard() {
   const live = useTapStream(
     useCallback(
       (tap) => {
+        if (tap.result === 'duplicate') return;
         setFeed((f) => [tap, ...f.filter((item) => item.tapLogId !== tap.tapLogId)].slice(0, 1));
         if (tap.result === 'recorded') captureForTap(tap);
         loadDashboard();
