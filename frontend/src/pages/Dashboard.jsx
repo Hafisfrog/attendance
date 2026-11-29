@@ -16,6 +16,7 @@ import {
 
 const REFRESH_MS = 30 * 1000;
 
+// state and ref 21-25ดุช่วงเวลาละหมาดที่เปิดอยู่และล่าสุดที่เริ่มแล้ว
 export default function Dashboard() {
   const [date, setDate] = useState(todayStr());
   const [classroomId, setClassroomId] = useState('');
